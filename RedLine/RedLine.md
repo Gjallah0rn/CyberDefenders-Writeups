@@ -10,13 +10,18 @@
 
 ## Walkthrough
 ### Q1: What is the name of the suspicious process?
-**Method:** I always start with `windows.malfind` to find malicious processes that inject code**.
+**Method:** I always start with `windows.malfind` to find malicious processes that inject code. You could start with `windows.psscan` and `windows.pslist` and use `comm` on the outputs.
 
 **Command/Filter:** `Vol -f MemoryDump.mem windows.malfind`
 
-**Finding:** Found `oneetx.exe` with `PAGE_READ_READWRITE` that starts with an `MZ` header, usually an indicator of injectable code. Take note of `PID 5896`
+**Finding:** Found `oneetx.exe` with `PAGE_READ_READWRITE` that starts with an `MZ` header, usually an indicator of injectable code. Take note of its process identifier number.
 
-![malfind output](images/Selection_001.png)
+![malfind output](images/windows.malfind.png)
+##
+### Q2: What is the child process name of the suspicious process?
+**Method:** Using the PID, I can scope in on the exact location using windows.psslist
+
+
 
 ## Attack Timeline
 
