@@ -20,11 +20,11 @@
 
 ---
 ### Q2: What is the child process name of the suspicious process?
-**Method:** Using the PID from Q1, I can search for `oneetx.exe` parent-child anomalies using `windows.pstree` to identify anything interacting with `onnetx.exe`
+**Method:** Using the PID from Q1, I can search for `oneetx.exe` parent-child anomalies using `windows.pstree` to identify anything interacting with `oneetx.exe`
 
 **Command/Filter:** <pre><code>`vol -f MemoryDump.mem windows.pstree --pid 5896`</code></pre>
 
-**Finding:** `rundll32.exe`(PID 7732) is spawned by `oneetx.exe`.
+**Finding:** `rundll32.exe` (PID 7732) is spawned by `oneetx.exe`.
 
 ![](images/windows.pstree.png)
 
@@ -51,7 +51,7 @@
 
 ---
 ### Q5: What is the attacker's IP address? 
-**Method:** In Q4, `windows.netscan` shows a foreign IP alongside the date and time of the program used. `Grep` their PIDs
+**Method:** In Q4, `windows.netscan` shows a foreign IP alongside the date and time of the program used. I will use `netscan` to find foreign IPs connected to PID 5896.
 
 **Command/Filter:** <pre><code>`vol -f MemoryDump.mem windows.netscan`</code></pre>
 
@@ -62,7 +62,8 @@
 ### Q6: What is the full URL of the PHP file that the attacker visited?
 **Method:** We have to `memory dump` outputs and use `strings` on outputs; `PID` is very handy for selecting. 
 
-**Command/Filter:** <pre><code>`vol -f MemoryDump.mem windows.memmap --dump --pid 5896` `strings pid 5896.dmp | grep ".php"`</code></pre>
+**Command/Filter:** <pre><code>`vol -f MemoryDump.mem windows.memmap --dump --pid 5896` 
+`strings pid 5896.dmp | grep ".php"`</code></pre>
 
 **Finding:** `http://77.91.124.20/store/games/index.php`
 ![](images/windows.memdump.png)
@@ -81,12 +82,12 @@
 | Tactic | Technique | Evidence |
 | --- | --- | --- |
 | Defense Evasion | [T1218.011 Rundll32](https://attack.mitre.org/techniques/T1218/011/) (suspected) | `windows.pstree` shows `oneetx.exe` (PID 5896) spawned `rundll32.exe` (PID 7732) |
-| Command and Control | [T1071.001 Application Layer Protocol: Web Protocols](https://attack.mitre.org/techniques/T1071/001/) | Connection to `77.91.124.20` and a PHP URL (http://77.91.124.20/store/games/index.php) found in process memory with `strings` |
+| Command and Control | [T1071.001 Application Layer Protocol: Web Protocols](https://attack.mitre.org/techniques/T1071/001/) | Connection to `77.91.124.20` and a PHP URL `http://77.91.124.20/store/games/index.php` found in process memory with `strings` |
 | Command and Control | [T1090 Proxy](https://attack.mitre.org/techniques/T1090/) (Possible) | Outline VPN and `tun2socks` activity seen in `windows.pslist` and `windows.netscan` |
 ---
 ### IOCs
 - **Attacker IP:** 77.91.124.20
 - **Process:** oneetx.exe (PID 5896)
 - **Path:** C:\Users\Tammam\AppData\Local\Temp\c3912af058\oneetx.exe
-- **URL:** http://77.91.124.20/store/games/index.php 
+- **URL:** `http://77.91.124.20/store/games/index.php` 
 
