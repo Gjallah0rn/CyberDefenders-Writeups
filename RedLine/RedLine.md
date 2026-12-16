@@ -90,6 +90,3 @@
 - **Path:** C:\Users\Tammam\AppData\Local\Temp\c3912af058\oneetx.exe
 - **URL:** http://77.91.124.20/store/games/index.php 
 
-## Lessons 
-- I need to gather more information for MITRE ATT&CK Mappings
-- TBD
